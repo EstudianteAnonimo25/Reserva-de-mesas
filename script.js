@@ -88,15 +88,21 @@ mostrarMesas();
 
 const reportWithDateButton = document.getElementById('reportWithDateButton');
 const reportDateInput = document.getElementById('reportDate');
+const reportHourInput = document.getElementById('reportHour'); // Nuevo input de hora
 const reportWithDateOutput = document.getElementById('reportWithDateOutput');
 
 reportWithDateButton.onclick = function () {
     const fecha = reportDateInput.value;
+    const hora = reportHourInput.value;
     if (!fecha) {
         alert("Por favor, seleccione una fecha.");
         return;
     }
-    let reporte = `Reporte de Reservas (${fecha}):\n`;
+    if (!hora) {
+        alert("Por favor, seleccione una hora.");
+        return;
+    }
+    let reporte = `Reporte de Reservas (${fecha} ${hora}):\n`;
     mesas.forEach(mesa => {
         if (mesa.ocupada) {
             reporte += `Mesa ${mesa.numero}: Ocupada por ${mesa.cliente}\n`;
